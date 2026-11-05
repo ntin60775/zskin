@@ -499,6 +499,20 @@ html.theme-zai-light ::selection {
   background: transparent;
 }
 
+/* Sessions sidebar: keep the scrollbar thumb visible while there is anything
+ * to scroll. Stock paints the thumb from --zcode-scrollbar-thumb, seeds it
+ * transparent on the panel AND every descendant (:is(...) * { ...: transparent }),
+ * and only defines the visible color while [data-scrollbar-active] is toggled
+ * by scrolling — so the bar fades out on idle. Re-seed the variable on the
+ * list scroller itself ([data-scrollbar-container] inside
+ * [data-project-sidebar-panel], observed value "navigation"). :where() keeps
+ * the rule at (0,1,0): later sheet order beats the stock reset and the active
+ * state (same color either way), while hover/drag pairs (0,2,0) still win.
+ * No overflow -> no scrollbar, so the bar only shows up when it has a job. */
+[data-project-sidebar-panel] :where([data-scrollbar-container]) {
+  --zcode-scrollbar-thumb: var(--color-border);
+}
+
 /* ===== plan 1 primitives (docs/plans/01-foundation.md) =====
  * data-slot names below were verified against the installed 3.16.2 bundle
  * (grep app.asar). Radix state attributes (data-state, :focus-visible) are
